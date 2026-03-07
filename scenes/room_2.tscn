@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bx2vo6u8jc0dy"]
+
+[node name="Room2" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = 530.0
+offset_top = 298.0
+offset_right = 622.0
+offset_bottom = 327.0
+text = "ROOM 2"

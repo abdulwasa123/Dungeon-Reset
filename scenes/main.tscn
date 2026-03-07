@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://bdkdmkmr7o5q1"]
+[gd_scene load_steps=25 format=3 uid="uid://bdkdmkmr7o5q1"]
 
 [ext_resource type="Texture2D" uid="uid://7ucdnksk05l2" path="res://assets/Background.png" id="1_apvdv"]
 [ext_resource type="Texture2D" uid="uid://ce5s3iem4yqhn" path="res://assets/road.png" id="2_av0iy"]
@@ -20,9 +20,16 @@
 [ext_resource type="Texture2D" uid="uid://5pxag1orc1p4" path="res://assets/box4.png" id="18_4n32j"]
 [ext_resource type="Texture2D" uid="uid://c52rv85fu0ern" path="res://assets/bag with sand barrier.png" id="19_gkhmq"]
 [ext_resource type="Texture2D" uid="uid://cmp1xaomjfmi7" path="res://assets/dirt.png" id="20_p7n5f"]
+[ext_resource type="PackedScene" uid="uid://c6e2nt0upm8v8" path="res://scenes/gate.tscn" id="21_ey2kj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7rims"]
 size = Vector2(1.99996, 1335)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w676s"]
+size = Vector2(816, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5m1ll"]
+size = Vector2(186.869, 67)
 
 [node name="Main" type="Node2D"]
 
@@ -44,6 +51,14 @@ z_index = 1
 position = Vector2(660.5, -25)
 rotation = -1.5708
 shape = SubResource("RectangleShape2D_7rims")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="WallCollision"]
+position = Vector2(406, 747.5)
+shape = SubResource("RectangleShape2D_w676s")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="WallCollision"]
+position = Vector2(1464, 748.5)
+shape = SubResource("RectangleShape2D_w676s")
 
 [node name="Background" type="Node" parent="."]
 
@@ -82,9 +97,9 @@ texture = ExtResource("2_av0iy")
 
 [node name="Road6" type="Sprite2D" parent="Background"]
 z_index = 1
-position = Vector2(932, 645)
+position = Vector2(933.981, 645)
 rotation = -1.5708
-scale = Vector2(1.471, 1.7)
+scale = Vector2(1.471, 1.84408)
 texture = ExtResource("2_av0iy")
 
 [node name="Tree" type="Sprite2D" parent="Background"]
@@ -149,37 +164,20 @@ scale = Vector2(1.18519, 1)
 texture = ExtResource("9_auxn8")
 
 [node name="Wall9" type="Sprite2D" parent="Background"]
-position = Vector2(80, 738)
+position = Vector2(80, 746)
 texture = ExtResource("9_auxn8")
 
 [node name="Wall10" type="Sprite2D" parent="Background"]
-position = Vector2(242, 738)
+position = Vector2(242, 746)
 texture = ExtResource("9_auxn8")
 
 [node name="Wall11" type="Sprite2D" parent="Background"]
-position = Vector2(402, 738)
+position = Vector2(402, 746)
 texture = ExtResource("9_auxn8")
 
 [node name="Wall12" type="Sprite2D" parent="Background"]
-position = Vector2(562, 738)
-texture = ExtResource("9_auxn8")
-
-[node name="Wall13" type="Sprite2D" parent="Background"]
-position = Vector2(722, 738)
-texture = ExtResource("9_auxn8")
-
-[node name="Wall14" type="Sprite2D" parent="Background"]
-position = Vector2(882, 738)
-texture = ExtResource("9_auxn8")
-
-[node name="Wall15" type="Sprite2D" parent="Background"]
-position = Vector2(1057, 738)
-scale = Vector2(1.18519, 1)
-texture = ExtResource("9_auxn8")
-
-[node name="Wall16" type="Sprite2D" parent="Background"]
-position = Vector2(1233, 738)
-scale = Vector2(1.18519, 1)
+position = Vector2(517, 746)
+scale = Vector2(0.444444, 1)
 texture = ExtResource("9_auxn8")
 
 [node name="Player" parent="." instance=ExtResource("9_i025h")]
@@ -212,7 +210,15 @@ position = Vector2(395, 203)
 rotation = -0.788889
 scale = Vector2(1, 1)
 
-[node name="Military" type="Sprite2D" parent="Cars"]
+[node name="Military" type="CharacterBody2D" parent="Cars"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cars/Military"]
+position = Vector2(1245.95, 175.206)
+rotation = -0.23911
+scale = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_5m1ll")
+
+[node name="Military" type="Sprite2D" parent="Cars/Military"]
 z_index = 1
 position = Vector2(1234, 178)
 scale = Vector2(1.3, 1.3)
@@ -296,11 +302,6 @@ z_index = 1
 position = Vector2(368, 550)
 texture = ExtResource("17_md2gs")
 
-[node name="Box9" type="Sprite2D" parent="Box"]
-z_index = 1
-position = Vector2(557, 555)
-texture = ExtResource("17_md2gs")
-
 [node name="Box10" type="Sprite2D" parent="Box"]
 z_index = 1
 position = Vector2(477, 509)
@@ -359,11 +360,22 @@ z_index = 2
 position = Vector2(817, 505)
 texture = ExtResource("17_md2gs")
 
+[node name="Box9" type="Sprite2D" parent="Box"]
+z_index = 1
+position = Vector2(557, 555)
+texture = ExtResource("17_md2gs")
+
 [node name="Pipe" type="Node" parent="."]
 
 [node name="Pipe" type="Sprite2D" parent="Pipe"]
 z_index = 3
 position = Vector2(1338, 144.5)
+scale = Vector2(1, 1.23481)
+texture = ExtResource("11_svny4")
+
+[node name="Pipe3" type="Sprite2D" parent="Pipe"]
+z_index = 3
+position = Vector2(1338, -191.5)
 scale = Vector2(1, 1.23481)
 texture = ExtResource("11_svny4")
 
@@ -404,3 +416,6 @@ texture = ExtResource("20_p7n5f")
 z_index = 2
 position = Vector2(828, 183)
 texture = ExtResource("20_p7n5f")
+
+[node name="Gate" parent="." instance=ExtResource("21_ey2kj")]
+position = Vector2(952, 977)
