@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cepfjvcj5sytk"]
+
+[ext_resource type="Texture2D" uid="uid://cuthq58uchq6h" path="res://assets/character/player aim.png" id="1_4xy2w"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_2464q"]
+[ext_resource type="Texture2D" uid="uid://b20soeonmt3ko" path="res://assets/character/player aim1.png" id="2_5kcas"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_r41jy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4xy2w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_5kcas")
+}],
+"loop": false,
+"name": &"player_aim",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2txlf"]
+radius = 17.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_2464q")
+
+[node name="PlayerAnimation" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(13, -1)
+rotation = 1.5708
+scale = Vector2(1.8, 1.8)
+sprite_frames = SubResource("SpriteFrames_r41jy")
+animation = &"player_aim"
+frame = 1
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(6, 0)
+shape = SubResource("CircleShape2D_2txlf")

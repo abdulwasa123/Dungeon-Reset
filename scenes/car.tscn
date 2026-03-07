@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://c44eurn0ppa6b"]
+
+[ext_resource type="Texture2D" uid="uid://bgj7ya3go4kok" path="res://assets/car.png" id="1_vfun3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftnoj"]
+size = Vector2(88, 37)
+
+[node name="Car" type="CharacterBody2D"]
+
+[node name="CarSprite" type="Sprite2D" parent="."]
+rotation = -0.359538
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("1_vfun3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -0.5)
+scale = Vector2(1.1, 1.1)
+shape = SubResource("RectangleShape2D_ftnoj")
