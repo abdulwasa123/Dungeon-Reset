@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bdkdmkmr7o5q1"]
+[gd_scene load_steps=26 format=3 uid="uid://bdkdmkmr7o5q1"]
 
 [ext_resource type="Texture2D" uid="uid://7ucdnksk05l2" path="res://assets/Background.png" id="1_apvdv"]
 [ext_resource type="Texture2D" uid="uid://ce5s3iem4yqhn" path="res://assets/road.png" id="2_av0iy"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://c52rv85fu0ern" path="res://assets/bag with sand barrier.png" id="19_gkhmq"]
 [ext_resource type="Texture2D" uid="uid://cmp1xaomjfmi7" path="res://assets/dirt.png" id="20_p7n5f"]
 [ext_resource type="PackedScene" uid="uid://c6e2nt0upm8v8" path="res://scenes/gate.tscn" id="21_ey2kj"]
+[ext_resource type="PackedScene" uid="uid://gwcg2523akdx" path="res://scenes/player_projectile.tscn" id="22_465tq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7rims"]
 size = Vector2(1.99996, 1335)
@@ -208,14 +209,12 @@ rotation = 0.527089
 z_index = 1
 position = Vector2(395, 203)
 rotation = -0.788889
-scale = Vector2(1, 1)
 
 [node name="Military" type="CharacterBody2D" parent="Cars"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Cars/Military"]
 position = Vector2(1245.95, 175.206)
 rotation = -0.23911
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_5m1ll")
 
 [node name="Military" type="Sprite2D" parent="Cars/Military"]
@@ -352,7 +351,6 @@ texture = ExtResource("17_md2gs")
 z_index = 1
 position = Vector2(783, 478)
 rotation = -2.70177
-scale = Vector2(1, 1)
 texture = ExtResource("17_md2gs")
 
 [node name="Box19" type="Sprite2D" parent="Box"]
@@ -419,3 +417,7 @@ texture = ExtResource("20_p7n5f")
 
 [node name="Gate" parent="." instance=ExtResource("21_ey2kj")]
 position = Vector2(952, 977)
+
+[node name="PlayerProjectile" parent="." instance=ExtResource("22_465tq")]
+top_level = true
+position = Vector2(112, 307)

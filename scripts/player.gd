@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+@export var player_projectile_scene: PackedScene = preload("res://scenes/player_projectile.tscn")
+
+@onready var gun_mouth = $GunMouth
+
 var speed = 200
 
 func get_input():
@@ -12,3 +16,6 @@ func get_input():
 func _process(delta):
 	get_input()
 	move_and_slide()
+
+func shoot():
+	player_projectile_scene.instantiate()
