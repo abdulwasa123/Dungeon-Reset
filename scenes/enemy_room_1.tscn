@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://crlo3kekndtkh"]
+
+[ext_resource type="Script" path="res://scripts/enemy_room_1.gd" id="1_22da1"]
+[ext_resource type="Texture2D" uid="uid://sp3xgr0yiirw" path="res://assets/character/1.png" id="1_vdm62"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnenh"]
+size = Vector2(38, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rofwd"]
+radius = 190.646
+
+[node name="EnemyRoom1" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 22
+script = ExtResource("1_22da1")
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+texture_filter = 1
+rotation = 1.5708
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("1_vdm62")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_bnenh")
+
+[node name="DetectArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+shape = SubResource("CircleShape2D_rofwd")
+
+[node name="EnemyDamageCooldown" type="Timer" parent="."]
+wait_time = 2.0
+
+[connection signal="body_entered" from="DetectArea" to="." method="_on_detect_area_body_entered"]
+[connection signal="body_exited" from="DetectArea" to="." method="_on_detect_area_body_exited"]
+[connection signal="timeout" from="EnemyDamageCooldown" to="." method="_on_enemy_damage_cooldown_timeout"]

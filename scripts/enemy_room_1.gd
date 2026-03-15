@@ -1,0 +1,88 @@
+extends CharacterBody2D
+
+var player_ref = null
+var current_health = 0
+const speed = 100
+var is_dead = false
+
+@onready var enemy_damage_cooldown = $EnemyDamageCooldown
+
+func _ready():
+	# Set this specific enemy's health to what you set in global.gd
+	current_health = Global.EnemyHealth
+	
+func _physics_process(delta):
+	if player_ref != null:
+		follow_player()
+	else:
+		velocity = Vector2.ZERO
+
+	move_and_slide()
+
+func follow_player():
+	var distance_to_player = global_position.distance_to(player_ref.global_position)
+	
+	# If the enemy is further than 50 pixels away, keep walking toward player
+	if distance_to_player > 50:
+		var direction_to_player = (player_ref.global_position - global_position).normalized()
+		velocity = direction_to_player * speed
+		
+		# IMPORTANT: If the player runs away, stop the damage timer!
+		enemy_damage_cooldown.stop()
+		
+	else:
+		# If they are closer than 50 pixels, stop walking!
+		velocity = Vector2.ZERO
+		
+		# Check if the timer is stopped. If it is, that means we are ready to attack!
+		if enemy_damage_cooldown.is_stopped():
+			attack_player() # Hit them immediately when in range
+			enemy_damage_cooldown.start() # Start the cooldown until the next hit
+
+func attack_player():
+	var player = get_parent().get_node_or_null("Player")
+	if player and player.has_method("deduct_player_health"):
+		player.deduct_player_health(1)
+
+func deduct_enemy_health(damage_amount):
+	if is_dead:
+		return
+	# AGGRO MECHANIC: If shot from far away, find the player and attack!
+	if player_ref == null:
+		# Looks for a node named "Player" in the same scene
+		var found_player = get_parent().get_node_or_null("Player")
+		if found_player:
+			player_ref = found_player
+	# Take damage from this enemy's personal health pool
+	current_health -= damage_amount
+	print("Enemy Health: " + str(current_health))
+	
+	if current_health <= 0:
+		is_dead = true
+		# Stop enemy from moving or absorbing more bullets while dying
+		set_physics_process(false)
+		$DetectArea/CollisionShape2D.set_deferred("disabled", true)
+		
+		updatePlayerKillCount()
+		queue_free() # Delete THIS enemy only
+
+	
+func updatePlayerKillCount():
+	Global.KillCount += 1
+	print("Kill Count: " + str(Global.KillCount))
+	
+func _on_detect_area_body_entered(body):
+	print("Something entered the area: ", body.name) # Tells us what crossed the boundary
+	if body.name == "Player":
+		print("SUCCESS: Player detected by enemy!")
+		player_ref = body
+
+func _on_detect_area_body_exited(body):
+	if body == player_ref:
+		player_ref = null
+
+func _on_enemy_damage_cooldown_timeout():
+	# When the cooldown finishes, if the enemy is STILL standing next to the player,
+	# the 'follow_player' logic above will trigger another attack.
+	# So we just need to attack again here.
+	attack_player()
