@@ -63,10 +63,15 @@ func deduct_enemy_health(damage_amount):
 		set_physics_process(false)
 		$DetectArea/CollisionShape2D.set_deferred("disabled", true)
 		
+		var upgrade = get_tree().get_first_node_in_group("damage_upgrade")
+		if upgrade:
+			upgrade.global_position = global_position
+			upgrade.visible = true
+		
 		updatePlayerKillCount()
 		queue_free() # Delete THIS enemy only
 
-	
+
 func updatePlayerKillCount():
 	Global.KillCount += 1
 	print("Kill Count: " + str(Global.KillCount))

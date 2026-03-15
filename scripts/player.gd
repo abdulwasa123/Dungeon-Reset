@@ -8,6 +8,9 @@ var speed = 200
 
 var is_hurt = false
 
+func _ready():
+	print("Enemy Health: " + str(Global.EnemyHealth))
+	
 func get_input():
 	# GET MOUSE TO LOOK AT CURSOR 
 	look_at(get_global_mouse_position())

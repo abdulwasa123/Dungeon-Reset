@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://cepfjvcj5sytk"]
+[gd_scene load_steps=8 format=3 uid="uid://cepfjvcj5sytk"]
 
 [ext_resource type="Texture2D" uid="uid://cuthq58uchq6h" path="res://assets/character/player aim.png" id="1_4xy2w"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_2464q"]
@@ -22,6 +22,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_2txlf"]
 radius = 17.0
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ti2au"]
+polygon = PackedVector2Array(-15, -9, -14, -10, -12, -15, -9, -18, -5, -21, 0, -20, 7, -18, 11, -15, 13, -12, 17, -7, 20, -3, 21, 1, 21, 5, 32, 6, 32, 10, 12, 10, 12, 14, 6, 14, 4, 16, 1, 19, -4, 19, -7, 17, -11, 16, -12, 13, -14, 10, -15, 7, -17, 3, -17, 0, -17, -3, -17, -4, -17, -8, -16, -9)
+
 [node name="Player" type="CharacterBody2D"]
 collision_mask = 45
 script = ExtResource("1_2464q")
@@ -42,3 +45,6 @@ shape = SubResource("CircleShape2D_2txlf")
 
 [node name="GunMouth" type="Marker2D" parent="."]
 position = Vector2(33, 8)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_ti2au")

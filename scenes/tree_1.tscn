@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckexgbax3a5r8"]
+
+[ext_resource type="Texture2D" uid="uid://lg55o6hrpa6t" path="res://assets/tree1.png" id="1_g6cx2"]
+[ext_resource type="Texture2D" uid="uid://csb385gb6siuw" path="res://assets/circle.png" id="2_y4gin"]
+
+[node name="Tree1" type="Sprite2D"]
+z_index = 3
+position = Vector2(25, 117)
+scale = Vector2(1.46934, 1.5462)
+texture = ExtResource("1_g6cx2")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(21.0882, 72.9312)
+rotation = 1.25664
+scale = Vector2(0.831782, 1.80685)
+color = Color(0.314316, 0.314316, 0.314316, 1)
+energy = 5.34
+blend_mode = 1
+shadow_color = Color(0, 0, 0, 1)
+shadow_filter = 1
+shadow_filter_smooth = 1.3
+texture = ExtResource("2_y4gin")
+texture_scale = 0.2

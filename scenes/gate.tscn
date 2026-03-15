@@ -1,10 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://c6e2nt0upm8v8"]
+[gd_scene load_steps=5 format=3 uid="uid://c6e2nt0upm8v8"]
 
 [ext_resource type="Texture2D" uid="uid://dvegkapwk077e" path="res://assets/gate.png" id="1_jxkvj"]
 [ext_resource type="Script" path="res://scripts/gate.gd" id="2_y3ypq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2dffj"]
 size = Vector2(993.333, 326.667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v346k"]
+size = Vector2(850, 56.6666)
 
 [node name="Gate" type="Sprite2D"]
 z_index = 2
@@ -20,5 +23,20 @@ collision_layer = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(83.3325, 550)
 shape = SubResource("RectangleShape2D_2dffj")
+
+[node name="GateDoor" type="ColorRect" parent="."]
+offset_left = -363.0
+offset_top = 717.0
+offset_right = 486.0
+offset_bottom = 778.0
+color = Color(0.121569, 0.12549, 0.129412, 1)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="GateDoor"]
+collision_layer = 4
+collision_mask = 51
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GateDoor/StaticBody2D"]
+position = Vector2(424.665, 31.3334)
+shape = SubResource("RectangleShape2D_v346k")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
