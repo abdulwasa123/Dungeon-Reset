@@ -5,8 +5,14 @@
 
 [node name="Main" instance=ExtResource("1_ifcc5")]
 
-[node name="EnemyRoom6" parent="." index="16" instance=ExtResource("2_d34tc")]
-modulate = Color(1, 1, 0.0705882, 1)
+[node name="Background" parent="Background" index="0"]
+modulate = Color(1, 0.576471, 1, 1)
+
+[node name="EnemyRoom6" parent="." index="12" instance=ExtResource("2_d34tc")]
 z_index = 2
-position = Vector2(604, 615)
-rotation = -2.25322
+position = Vector2(613, 632)
+
+[node name="EnemyRoom7" parent="." index="14" instance=ExtResource("2_d34tc")]
+modulate = Color(0.160784, 0.192157, 1, 1)
+z_index = 2
+position = Vector2(624, 352)

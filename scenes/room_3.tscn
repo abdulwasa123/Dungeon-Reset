@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://de45jsdel4te8"]
+
+[ext_resource type="PackedScene" uid="uid://bx2vo6u8jc0dy" path="res://scenes/room_2.tscn" id="1_553j3"]
+[ext_resource type="PackedScene" uid="uid://crlo3kekndtkh" path="res://scenes/enemy_room_1.tscn" id="2_a5sut"]
+
+[node name="Main" instance=ExtResource("1_553j3")]
+
+[node name="Background" parent="Background" index="0"]
+modulate = Color(0.301961, 0.576471, 1, 1)
+
+[node name="EnemyRoom8" parent="." index="13" instance=ExtResource("2_a5sut")]
+z_index = 2
+position = Vector2(949, 376)

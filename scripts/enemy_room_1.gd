@@ -47,12 +47,14 @@ func attack_player():
 func deduct_enemy_health(damage_amount):
 	if is_dead:
 		return
+		
 	# AGGRO MECHANIC: If shot from far away, find the player and attack!
 	if player_ref == null:
 		# Looks for a node named "Player" in the same scene
 		var found_player = get_parent().get_node_or_null("Player")
 		if found_player:
 			player_ref = found_player
+			
 	# Take damage from this enemy's personal health pool
 	current_health -= damage_amount
 	print("Enemy Health: " + str(current_health))
@@ -69,8 +71,23 @@ func deduct_enemy_health(damage_amount):
 			upgrade.visible = true
 		
 		updatePlayerKillCount()
+		
+		# --- GATE UNLOCK LOGIC START ---
+		# 1. Remove this specific enemy from the group immediately!
+		# If we don't do this, Godot will still count this dying enemy 
+		# because queue_free() doesn't delete it until the end of the frame.
+		remove_from_group("Enemy")
+		
+		# 2. Count how many enemies are left in the whole scene
+		var enemies_left = get_tree().get_nodes_in_group("Enemy").size()
+		print("Enemies left in room: ", enemies_left)
+		
+		# 3. If the count hits exactly 0, tell the door to open!
+		if enemies_left == 0:
+			get_tree().call_group("Door", "open_door")
+		# --- GATE UNLOCK LOGIC END ---
+		
 		queue_free() # Delete THIS enemy only
-
 
 func updatePlayerKillCount():
 	Global.KillCount += 1
