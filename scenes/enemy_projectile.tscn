@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://b61kdtpehxaxx"]
+
+[ext_resource type="Script" path="res://scripts/enemy_projectile.gd" id="1_2oue3"]
+[ext_resource type="Texture2D" uid="uid://b5vj5ndafi040" path="res://assets/enemy_bullet.png" id="1_41h7d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hvvxq"]
+radius = 5.0
+
+[node name="EnemyProjectile" type="Area2D"]
+top_level = true
+z_index = 2
+collision_layer = 32
+collision_mask = 37
+script = ExtResource("1_2oue3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_41h7d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hvvxq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

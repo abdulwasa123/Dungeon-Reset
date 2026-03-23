@@ -9,7 +9,7 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body.has_method("deduct_enemy_health"):
-		body.deduct_enemy_health(1)
+		body.deduct_enemy_health(Global.player_damage)
 		queue_free()
 	
 	# If we hit a Wall (we hit something that is not the enemy)

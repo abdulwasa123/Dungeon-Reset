@@ -1,13 +1,17 @@
 extends Node
 
 var PlayerLives = 6
-var EnemyHealth = 6
+var EnemyHealth = 3
 var KillCount = 0
+var BossHealth = 45
+var player_damage: = 0.5
 
 var available_rooms: Array = [
 	#preload("res://scenes/main.tscn"),
 	preload("res://scenes/room_2.tscn"),
-	preload("res://scenes/room_3.tscn")
+	preload("res://scenes/room_3.tscn"),
+	preload("res://scenes/bonus_room.tscn"),
+	preload("res://scenes/boss_room.tscn")
 ]
 
 # function that draws a random room

@@ -48,8 +48,9 @@ func deduct_player_health(player_damage_amount):
 		#$BloodAnimation.visible = true
 		#$BloodAnimation.play("default")
 		#await $BloodAnimation.animation_finished
+		
+		get_tree().get_first_node_in_group("gameover_scrn").visible = true
 		get_tree().paused = true
-		#get_tree().get_first_node_in_group("GameOverScreen").visible = true
 		
 		# when dead default the lives to zero so it wont count negative 
 		# if enemy continues shooting when death animaton is playing

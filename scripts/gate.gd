@@ -13,5 +13,5 @@ func _on_area_2d_body_entered(body):
 			
 		# 3. If the deck WAS empty, the player beat the game!
 		else:
-			print("You cleared all the rooms!")
+			get_tree().get_first_node_in_group("win_scrn").visible = true
 			# get_tree().change_scene_to_file("res://WinScreen.tscn")

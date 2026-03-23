@@ -1,18 +1,20 @@
-[gd_scene load_steps=3 format=3 uid="uid://bx2vo6u8jc0dy"]
+[gd_scene load_steps=4 format=3 uid="uid://bx2vo6u8jc0dy"]
 
 [ext_resource type="PackedScene" uid="uid://bdkdmkmr7o5q1" path="res://scenes/main.tscn" id="1_ifcc5"]
-[ext_resource type="PackedScene" uid="uid://crlo3kekndtkh" path="res://scenes/enemy_room_1.tscn" id="2_d34tc"]
+[ext_resource type="PackedScene" uid="uid://crlo3kekndtkh" path="res://scenes/enemy_default.tscn" id="2_gx1t1"]
+[ext_resource type="Script" path="res://scripts/room_2.gd" id="2_hmjmd"]
 
-[node name="Main" instance=ExtResource("1_ifcc5")]
+[node name="Room2" instance=ExtResource("1_ifcc5")]
+script = ExtResource("2_hmjmd")
 
 [node name="Background" parent="Background" index="0"]
 modulate = Color(1, 0.576471, 1, 1)
 
-[node name="EnemyRoom6" parent="." index="12" instance=ExtResource("2_d34tc")]
+[node name="EnemyRoom6" parent="." index="12" instance=ExtResource("2_gx1t1")]
 z_index = 2
 position = Vector2(613, 632)
 
-[node name="EnemyRoom7" parent="." index="14" instance=ExtResource("2_d34tc")]
+[node name="EnemyRoom7" parent="." index="14" instance=ExtResource("2_gx1t1")]
 modulate = Color(0.160784, 0.192157, 1, 1)
 z_index = 2
 position = Vector2(624, 352)

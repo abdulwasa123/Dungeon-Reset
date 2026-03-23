@@ -4,8 +4,13 @@ var player_ref = null
 var current_health = 0
 const speed = 100
 var is_dead = false
+var can_shoot = true
 
+@onready var shoot_timer = $Timer
+@onready var gun_marker = $GunMarker
 @onready var enemy_damage_cooldown = $EnemyDamageCooldown
+
+@export var enemy_projectile_scene: PackedScene
 
 func _ready():
 	# Set this specific enemy's health to what you set in global.gd
@@ -14,6 +19,10 @@ func _ready():
 func _physics_process(delta):
 	if player_ref != null:
 		follow_player()
+		
+		# Shoot if the cooldown is finished
+		if can_shoot:
+			shoot()
 	else:
 		velocity = Vector2.ZERO
 
@@ -28,21 +37,44 @@ func follow_player():
 		velocity = direction_to_player * speed
 		
 		# IMPORTANT: If the player runs away, stop the damage timer!
-		enemy_damage_cooldown.stop()
+		#enemy_damage_cooldown.stop()
 		
 	else:
 		# If they are closer than 50 pixels, stop walking!
 		velocity = Vector2.ZERO
 		
-		# Check if the timer is stopped. If it is, that means we are ready to attack!
-		if enemy_damage_cooldown.is_stopped():
-			attack_player() # Hit them immediately when in range
-			enemy_damage_cooldown.start() # Start the cooldown until the next hit
+		## Check if the timer is stopped. If it is, that means we are ready to attack!
+		#if enemy_damage_cooldown.is_stopped():
+			##attack_player() # Hit them immediately when in range
+			#enemy_damage_cooldown.start() # Start the cooldown until the next hit
 
-func attack_player():
-	var player = get_parent().get_node_or_null("Player")
-	if player and player.has_method("deduct_player_health"):
-		player.deduct_player_health(1)
+func shoot():
+	print("Attempting to shoot...")
+	
+	if enemy_projectile_scene == null:
+		print("ERROR: projectile_scene is missing!")
+		return
+		
+	if player_ref == null:
+		print("ERROR: player_ref is null! Enemy can't see the player.")
+		return
+		
+	can_shoot = false 
+	shoot_timer.start(2)
+		
+	var bullet = enemy_projectile_scene.instantiate()
+	print("SUCCESS: Bullet instantiated!")
+	
+	bullet.global_position = gun_marker.global_position
+	var aim = (player_ref.global_position - gun_marker.global_position).normalized()
+	bullet.direction = aim
+		
+	get_parent().add_child(bullet)
+
+#func attack_player():
+	#var player = get_parent().get_node_or_null("Player")
+	#if player and player.has_method("deduct_player_health"):
+		#player.deduct_player_health(1)
 
 func deduct_enemy_health(damage_amount):
 	if is_dead:
@@ -69,7 +101,7 @@ func deduct_enemy_health(damage_amount):
 		if upgrade:
 			upgrade.global_position = global_position
 			upgrade.visible = true
-		
+			
 		updatePlayerKillCount()
 		
 		# --- GATE UNLOCK LOGIC START ---
@@ -103,8 +135,11 @@ func _on_detect_area_body_exited(body):
 	if body == player_ref:
 		player_ref = null
 
-func _on_enemy_damage_cooldown_timeout():
+#func _on_enemy_damage_cooldown_timeout():
 	# When the cooldown finishes, if the enemy is STILL standing next to the player,
 	# the 'follow_player' logic above will trigger another attack.
 	# So we just need to attack again here.
-	attack_player()
+	#attack_player()
+
+func _on_timer_timeout():
+	can_shoot = true

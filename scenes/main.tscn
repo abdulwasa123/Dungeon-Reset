@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://c52rv85fu0ern" path="res://assets/bag with sand barrier.png" id="19_gkhmq"]
 [ext_resource type="Texture2D" uid="uid://cmp1xaomjfmi7" path="res://assets/dirt.png" id="20_p7n5f"]
 [ext_resource type="PackedScene" uid="uid://c6e2nt0upm8v8" path="res://scenes/gate.tscn" id="21_ey2kj"]
-[ext_resource type="PackedScene" uid="uid://crlo3kekndtkh" path="res://scenes/enemy_room_1.tscn" id="22_3wtmw"]
+[ext_resource type="PackedScene" uid="uid://crlo3kekndtkh" path="res://scenes/enemy_default.tscn" id="23_4q4a1"]
 [ext_resource type="PackedScene" uid="uid://etbfuagay665" path="res://scenes/damage_upgrade.tscn" id="24_wws6h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7rims"]
@@ -422,26 +422,26 @@ texture = ExtResource("20_p7n5f")
 [node name="Gate" parent="." instance=ExtResource("21_ey2kj")]
 position = Vector2(952, 977)
 
-[node name="EnemyRoom1" parent="." instance=ExtResource("22_3wtmw")]
+[node name="EnemyRoom1" parent="." instance=ExtResource("23_4q4a1")]
 z_index = 2
 position = Vector2(333, 456)
 
-[node name="EnemyRoom2" parent="." instance=ExtResource("22_3wtmw")]
+[node name="EnemyRoom2" parent="." instance=ExtResource("23_4q4a1")]
 modulate = Color(0.160784, 0.192157, 1, 1)
 z_index = 2
 position = Vector2(784, 184)
 
-[node name="EnemyRoom3" parent="." instance=ExtResource("22_3wtmw")]
+[node name="EnemyRoom3" parent="." instance=ExtResource("23_4q4a1")]
 modulate = Color(1, 1, 0.0705882, 1)
 z_index = 2
 position = Vector2(524, 79)
 
-[node name="EnemyRoom4" parent="." instance=ExtResource("22_3wtmw")]
+[node name="EnemyRoom4" parent="." instance=ExtResource("23_4q4a1")]
 modulate = Color(1, 1, 0.0705882, 1)
 z_index = 2
 position = Vector2(1212, 375)
 
-[node name="EnemyRoom5" parent="." instance=ExtResource("22_3wtmw")]
+[node name="EnemyRoom5" parent="." instance=ExtResource("23_4q4a1")]
 modulate = Color(1, 1, 0.0705882, 1)
 z_index = 2
 position = Vector2(924, 615)
@@ -449,4 +449,3 @@ rotation = -2.25322
 
 [node name="DamageUpgrade" parent="." instance=ExtResource("24_wws6h")]
 visible = false
-top_level = true

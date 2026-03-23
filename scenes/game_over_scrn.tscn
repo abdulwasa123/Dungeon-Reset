@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://0rdtlg2uukqn"]
+
+[node name="GameOverScrn" type="Control"]
+layout_mode = 3
+anchor_left = 0.296
+anchor_top = 0.301
+anchor_right = 0.675
+anchor_bottom = 0.684
+offset_left = 0.00799561
+offset_top = -0.0480194
+offset_right = 0.399963
+offset_bottom = -0.231995

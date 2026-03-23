@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3 uid="uid://bkqo4hdhjkgyi"]
+
+[ext_resource type="Script" path="res://scripts/boss.gd" id="1_k8yji"]
+[ext_resource type="Texture2D" uid="uid://sp3xgr0yiirw" path="res://assets/character/1.png" id="3_03d3x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnenh"]
+size = Vector2(208, 118.001)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rofwd"]
+radius = 507.351
+
+[node name="Boss" type="CharacterBody2D" groups=["Enemy"]]
+collision_layer = 2
+collision_mask = 22
+script = ExtResource("1_k8yji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3, -7.62939e-06)
+rotation = 1.5708
+shape = SubResource("RectangleShape2D_bnenh")
+
+[node name="DetectArea" type="Area2D" parent="."]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+shape = SubResource("CircleShape2D_rofwd")
+
+[node name="EnemyDamageCooldown" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="GunMarker" type="Marker2D" parent="."]
+position = Vector2(-16, 0)
+
+[node name="EnemySprite" type="Sprite2D" parent="."]
+modulate = Color(1, 0.27451, 0, 1)
+texture_filter = 1
+rotation = 1.5708
+scale = Vector2(10, 10)
+texture = ExtResource("3_03d3x")
+
+[connection signal="body_entered" from="DetectArea" to="." method="_on_detect_area_body_entered"]
+[connection signal="body_exited" from="DetectArea" to="." method="_on_detect_area_body_exited"]
+[connection signal="timeout" from="EnemyDamageCooldown" to="." method="_on_enemy_damage_cooldown_timeout"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
