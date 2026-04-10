@@ -45,27 +45,5 @@ func deduct_player_health(player_damage_amount):
 	Global.PlayerLives -= player_damage_amount
 	print("Player Health: " + str(Global.PlayerLives))
 	if Global.PlayerLives <= 0:
-		#$BloodAnimation.visible = true
-		#$BloodAnimation.play("default")
-		#await $BloodAnimation.animation_finished
-		
 		get_tree().get_first_node_in_group("gameover_scrn").visible = true
 		get_tree().paused = true
-		
-		# when dead default the lives to zero so it wont count negative 
-		# if enemy continues shooting when death animaton is playing
-		#Global.PlayerLives = 0
-		#
-	#else:
-		#start_hurt_sequence()
-#
-#func start_hurt_sequence():
-	#is_hurt = true
-	#velocity.x = 0 # Stop the player from sliding while hurt
-	#$PlayerAnimation.play("Hit") # Play the Hit Animation
-	#
-	## Wait for the animation to finish playing
-	#await $PlayerAnimation.animation_finished
-	#
-	## Now that it's done, let the player move again
-	#is_hurt = false
